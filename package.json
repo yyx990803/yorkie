@@ -1,9 +1,12 @@
 {
-  "name": "yorkie",
-  "version": "2.0.0",
+  "name": "@nexhome/yorkie",
+  "version": "2.0.7",
   "description": "githooks management forked from husky",
   "engines": {
     "node": ">=4"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "test": "jest",
@@ -13,7 +16,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git://github.com/yyx990803/yorkie.git"
+    "url": "git://github.com/guygubaby/yorkie.git"
   },
   "keywords": [
     "git",
@@ -30,14 +33,14 @@
     "test"
   ],
   "authors": [
-    "Typicode <typicode@gmail.com>",
-    "Evan You"
+    "Gmail <guygubaby@gmail.com>",
+    "bryce loskie"
   ],
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/yyx990803/yorkie/issues"
+    "url": "https://github.com/guygubaby/yorkie/issues"
   },
-  "homepage": "https://github.com/yyx990803/yorkie",
+  "homepage": "https://github.com/guygubaby/yorkie",
   "devDependencies": {
     "jest": "^20.0.4",
     "mkdirp": "^0.5.1",

@@ -76,14 +76,26 @@ function installFrom(depDir) {
 
     const projectDir = findParent(depDir, 'package.json')
     const hooksDir = findHooksDir(projectDir)
-    const runnerPath = './node_modules/yorkie/src/runner.js'
+
+    let runnerPath = './node_modules/yorkie/src/runner.js'
+
+    const isPnpm = process.cwd().includes('.pnpm')
+    if (isPnpm) {
+      runnerPath = path.join(depDir, 'src/runner.js')
+    }
 
     if (hooksDir) {
       hooks
         .map(function(hookName) {
           return {
             hookName: hookName,
-            action: createHook(depDir, projectDir, hooksDir, hookName, runnerPath)
+            action: createHook(
+              depDir,
+              projectDir,
+              hooksDir,
+              hookName,
+              runnerPath
+            )
           }
         })
         .forEach(function(item) {
