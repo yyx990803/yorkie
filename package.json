@@ -1,6 +1,6 @@
 {
   "name": "@nexhome/yorkie",
-  "version": "2.0.7",
+  "version": "2.0.8",
   "description": "githooks management forked from husky",
   "engines": {
     "node": ">=4"

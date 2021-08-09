@@ -7,6 +7,7 @@ const findHooksDir = require('./utils/find-hooks-dir')
 const getHookScript = require('./utils/get-hook-script')
 const is = require('./utils/is')
 const hooks = require('./hooks.json')
+const { name } = require('../package.json')
 
 const SKIP = 'SKIP'
 const UPDATE = 'UPDATE'
@@ -77,7 +78,7 @@ function installFrom(depDir) {
     const projectDir = findParent(depDir, 'package.json')
     const hooksDir = findHooksDir(projectDir)
 
-    let runnerPath = './node_modules/yorkie/src/runner.js'
+    let runnerPath = `./node_modules/${name}/src/runner.js`
 
     const isPnpm = process.cwd().includes('.pnpm')
     if (isPnpm) {
