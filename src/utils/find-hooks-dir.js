@@ -8,6 +8,8 @@ function findHooksDir(dir) {
   if (dir) {
     let gitDir = path.join(dir, '.git')
     if (!fs.existsSync(gitDir)) {
+      gitDir = path.join(dir,'..','.git');
+      if(!fs.existsSync(gitDir))
       return
     }
 
