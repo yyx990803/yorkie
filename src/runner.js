@@ -1,9 +1,11 @@
 const fs = require('fs')
 const path = require('path')
 const execa = require('execa')
+const findParent = require('./utils/find-parent')
 
-const cwd = process.cwd()
-const pkg = fs.readFileSync(path.join(cwd, 'package.json'))
+const depDir = path.join(__dirname, '..')
+const projectDir = findParent(depDir, 'package.json')
+const pkg = fs.readFileSync(path.join(projectDir, 'package.json'))
 const hooks = JSON.parse(pkg).gitHooks
 if (!hooks) {
   process.exit(0)
