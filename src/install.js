@@ -1,12 +1,10 @@
-'use strict'
-
-const fs = require('fs')
-const path = require('path')
-const findParent = require('./utils/find-parent')
-const findHooksDir = require('./utils/find-hooks-dir')
-const getHookScript = require('./utils/get-hook-script')
-const is = require('./utils/is')
-const hooks = require('./hooks.json')
+import fs from 'fs'
+import path from 'path'
+import findParent from './utils/find-parent.js'
+import findHooksDir from './utils/find-hooks-dir.js'
+import getHookScript from './utils/get-hook-script.js'
+import is from './utils/is.js'
+import hooks from './hooks.js'
 
 const SKIP = 'SKIP'
 const UPDATE = 'UPDATE'
@@ -64,13 +62,13 @@ function createHook(depDir, projectDir, hooksDir, hookName, runnerPath) {
   return SKIP
 }
 
-function installFrom(depDir) {
+export default function installFrom(depDir) {
   try {
     const isInSubNodeModule = (depDir.match(/node_modules/g) || []).length > 1
     if (isInSubNodeModule) {
       return console.log(
         "trying to install from sub 'node_module' directory,",
-        'skipping Git hooks installation'
+        'skipping Git hooks installation',
       )
     }
 
@@ -80,20 +78,26 @@ function installFrom(depDir) {
 
     if (hooksDir) {
       hooks
-        .map(function(hookName) {
+        .map(function (hookName) {
           return {
             hookName: hookName,
-            action: createHook(depDir, projectDir, hooksDir, hookName, runnerPath)
+            action: createHook(
+              depDir,
+              projectDir,
+              hooksDir,
+              hookName,
+              runnerPath,
+            ),
           }
         })
-        .forEach(function(item) {
+        .forEach(function (item) {
           switch (item.action) {
             case MIGRATE_GHOOKS:
               console.log(`migrating existing ghooks ${item.hookName} script`)
               break
             case MIGRATE_PRE_COMMIT:
               console.log(
-                `migrating existing pre-commit ${item.hookName} script`
+                `migrating existing pre-commit ${item.hookName} script`,
               )
               break
             case UPDATE:
@@ -115,5 +119,3 @@ function installFrom(depDir) {
     console.error(e)
   }
 }
-
-module.exports = installFrom
